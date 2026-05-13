@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0" xmlns="https://jakarta.ee/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+    
+    <!-- Define la unidad de persistencia -->
+    <persistence-unit name="ProyectoJPA03" transaction-type="RESOURCE_LOCAL">
+        <provider>org.eclipse.persistence.jpa.PersistenceProvider</provider>
+        
+        <!-- Registro de la clase Entidad -->
+        <class>modelo.Persona</class> 
+        
+        <properties>
+            <!-- Conexión a la Base de Datos (Ejemplo con MySQL) -->
+            <property name="javax.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver" />
+            <property name="javax.persistence.jdbc.url" value="jdbc:mysql://localhost:3606/bdjpa02" />
+            <property name="javax.persistence.jdbc.user" value="root" />
+            <property name="javax.persistence.jdbc.password" value="mysql" />
+            
+             <!-- Configuración de EclipseLink para la generación de tablas -->
+            <!-- 'create-or-extend-tables' crea las tablas si no existen o agrega columnas nuevas -->
+            <property name="eclipselink.ddl-generation" value="drop-and-create-tables"/>
+            <property name="eclipselink.ddl-generation.output-mode" value="database" />
+            
+            <!-- Muestra las consultas SQL en la consola de Eclipse (Útil para depurar) -->
+            <property name="eclipselink.logging.level" value="FINE" />
+            
+        </properties>
+    </persistence-unit>
+</persistence>
+
+
